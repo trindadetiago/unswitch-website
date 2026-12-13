@@ -10,10 +10,10 @@ export function Navigation() {
       <a className="home-link" href="#top" aria-label="Unswitch home"><Wordmark /></a>
       <button className="menu-button" aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
       <nav id="main-nav" className={`main-nav ${open ? "is-open" : ""}`} aria-label="Main">
-        <a href="#product" onClick={() => setOpen(false)}>The assistant</a>
-        <a href="#control" onClick={() => setOpen(false)}>Your control</a>
-        <a href="https://github.com/unswitch-agent/unswitch" target="_blank" rel="noreferrer">GitHub</a>
-        <a className="button" href="#get-started" onClick={() => setOpen(false)}>Get Unswitch</a>
+        {["Features", "Security", "Extend", "FAQ"].map(label =>
+          <a key={label} href={"#" + label.toLowerCase()} onClick={() => setOpen(false)}>{label}</a>
+        )}
+        <a className="button" href="#start" onClick={() => setOpen(false)}>Get started</a>
       </nav>
     </header>
   );
