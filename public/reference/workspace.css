@@ -1,0 +1,84 @@
+:root {
+  --orange:#4362ed; --gray:#f1f4fc; --paper:#fff; --surface:#fff;
+  --line:#dfe4f0; --muted:#56617a; --ink:#191f31; --action-text:white;
+}
+.app {padding:0;min-height:0}
+.sidebar {padding:12px;gap:8px}
+.brand {padding:0 6px;font-size:21px}
+.brand small,.demo-label {display:none}
+.navrow,.chat-link,.new-chat,.runtime,.plain,.icon-button,.send-button,.model-initial,.tool-icon,.doc-title-icon,.file-card .file-icon {border-radius:9px}
+.navrow,.chat-link,.subprojects .navrow {min-height:33px;padding-block:5px;font-size:13px}
+.navgroup {padding-top:12px}
+.navrow kbd,.runtime {background:#fff9}
+.runtime .local-dot {background:#28956e}
+.new-chat {min-height:38px;padding:6px 12px;color:#294bc9}
+.chat-pane,.doc-pane {border-block:0;border-radius:0}
+.chat-pane {border-right:0}
+.doc-pane {border-left:1px solid var(--line);border-right:0}
+.chat-header,.doc-header {min-height:58px;height:58px;gap:8px}
+.doc-header {background:#fafbff}
+.chat-scroll {padding-block:20px 10px}
+.user-message {background:#eaf0ff;color:#203578;border-radius:17px 17px 4px 17px}
+.tool-list {gap:9px;margin:22px 0 16px}
+.tool-icon,.doc-title-icon,.file-card .file-icon,.model-initial {background:#ebf0ff;color:#3657da}
+.tool-line .done {color:#35836e}
+.file-card {background:#f8faff;border:1px solid #c8d6ff;border-radius:15px;min-height:64px;padding:11px 12px}
+.file-card .open-label {color:#294bc9}
+.response-footer {margin-top:7px}
+.composer-wrap {padding-block:8px 17px}
+.composer {border-radius:17px;box-shadow:0 3px 14px #1e3e810b;padding:8px 10px}
+.composer textarea {min-height:28px}
+.composer:focus-within {border-color:#5170ff}
+.doc-tools select,.model-select select {border-radius:7px;background:white}
+.doc-body {padding:26px;font-size:14px;line-height:1.55}
+.doc-body h2 {font-size:29px;font-weight:600;letter-spacing:-.045em}
+.doc-body h3 {font-size:17px;font-weight:550;margin:22px 0 8px}
+.doc-body li::marker {color:var(--orange)}
+@media(min-width:851px){
+ .app:not(.sidebar-closed):not(.doc-closed){grid-template-columns:clamp(192px,18vw,238px) minmax(0,1.08fr) minmax(0,1fr)}
+}
+@media(max-width:1050px){
+ .doc-title-icon,.doc-title small {display:none}
+ .doc-body {padding:22px}
+ .sidebar {padding-inline:7px}
+ .toolbar .icon-button {min-width:28px;padding:4px}
+}
+@media(max-width:560px){
+ .toolbar .icon-button:nth-child(-n+2){display:none}
+ .composer-wrap {padding:8px 12px 12px}
+ .chat-scroll {padding:15px}
+ .tool-list {margin:16px 0 12px}
+ .model-initial {display:none}
+ .model-select select {max-width:112px}
+ .doc-pane {border:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .user-message,.tool-line,.answer,.file-card,.response-footer {animation:show-item .34s ease-out both}
+ .tool-line {animation-delay:.1s}
+ .tool-line:nth-child(2){animation-delay:.18s}
+ .tool-line:nth-child(3){animation-delay:.26s}
+ .answer {animation-delay:.34s}
+ .file-card,.response-footer {animation-delay:.44s}
+ .doc-body>* {animation:show-item .4s .48s ease-out both}
+ @keyframes show-item {from{opacity:0;transform:translateY(6px)}}
+}
+@media(min-width:851px) and (max-height:680px){
+ .sidebar {gap:6px;padding-block:9px}
+ .navrow,.chat-link {min-height:31px;padding-block:4px}
+ .navgroup {padding-top:8px}
+ .subprojects {margin-block:0}
+ .subprojects .navrow {min-height:29px;padding-block:3px}
+ .sidebar-scroll {mask-image:linear-gradient(black calc(100% - 14px),transparent)}
+}
+
+.sidebar .chat-link {
+  border: 0;
+  border-radius: 6px;
+  padding-inline: 12px;
+  color: #485268;
+}
+.sidebar .chat-link[aria-current="page"] {
+  background: #e2e7f2;
+  color: #192136;
+  font-weight: 500;
+}

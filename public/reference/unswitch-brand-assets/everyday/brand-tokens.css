@@ -1,0 +1,2 @@
+@font-face{font-family:"Commissioner";font-style:normal;font-weight:100 900;font-display:swap;src:url("../commissioner-latin.woff2") format("woff2");}
+:root{--brand-orange:#BC542D;--brand-gray:#CEC9BC;--brand-paper:#F4F1E9;--brand-ink:#252521;--brand-muted:#656359;--brand-action-text:#FFF9ED;--brand-surface:#FEFCF6;--brand-font:"Commissioner",sans-serif;--radius-surface:10px;--radius-control:2px;--icon-stroke:1.8;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--review-padding:18px;--target-min:44px;}
