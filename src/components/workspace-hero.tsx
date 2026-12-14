@@ -13,7 +13,7 @@ export function WorkspaceHero({ background = "drift", children }: { background?:
  return <section className="ws-layout" data-background={background}><div><BrandHeadline /><p>Your personal AI assistant lives on your computer. Its files and memory are yours, whichever model you choose.</p></div>
  <div className="ws-window" role="group" aria-label="Unswitch workspace demo">
    <div className="preview-header">
-     <span><Mark />Unswitch</span>
+     <span data-flipped={local}><Mark />unswitch</span>
      <div className="preview-model" role="group" aria-label="Choose a model for this example" data-local={local}>
        <button aria-pressed={!local} onClick={() => setLocal(false)}>
          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 0-10 6 6 0 0 1 11.6 2 4 4 0 1 1 0 8Z"/></svg>Cloud

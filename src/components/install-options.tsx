@@ -1,5 +1,7 @@
 "use client";
 
+import { Segments } from "./segments";
+
 import { useState } from "react";
 
 const platforms = [
@@ -23,18 +25,18 @@ export function InstallOptions() {
     }
   }
   return <div className="install-options">
-    <div className="platforms" data-index={selected} role="group" aria-label="Your platform">
-      {platforms.map(({name}, index) => <button key={name} aria-pressed={selected === index}
-        onClick={() => {setSelected(index); setFeedback("");}}>{name}</button>)}
+    <Segments label="Your platform" items={platforms} selected={selected}
+      onSelect={index => {setSelected(index); setFeedback("");}} />
+    <div className="platform-note tool-stack" aria-live="polite">
+      {platforms.map(({name, note}, i) => <p key={name} aria-hidden={i !== selected}>{note}</p>)}
     </div>
-    <p key={selected} className="platform-note" aria-live="polite">{platform.note}</p>
     <div className="install-shell">
       <div><span>{windows ? "PowerShell" : "Terminal"}</span><button onClick={copy} aria-live="polite">{feedback || "Copy command"}</button></div>
       <code>{command}</code>
     </div>
     <a className="script-link" href={script} target="_blank" rel="noopener">Review the installer ↗</a>
     <ol className="install-steps">
-      <li><strong>Pair your browser.</strong><p>{platform.launch} Follow the one-time link.</p></li>
+      <li><strong>Pair your browser.</strong><div className="tool-stack">{platforms.map(({name, launch}, i) => <p key={name} aria-hidden={i !== selected}>{launch} Follow the one-time link.</p>)}</div></li>
       <li><strong>Choose a model.</strong><p>Sign in with a provider or download a local model for offline use.</p></li>
       <li><strong>Connect your tools.</strong><p>Start with a single folder or inbox. Choose what Unswitch can change.</p></li>
     </ol>

@@ -1,12 +1,14 @@
 "use client";
 
+import { Segments } from "./segments";
+
 import { useState } from "react";
 import { Icon } from "./brand";
 
 const levels = [
-  { name: "Read only", description: "Look things up, without changing your email.", archive: "Blocked", forward: "Blocked" },
-  { name: "Ask first", description: "Prepare the change, then wait for your approval.", archive: "Needs your OK", forward: "Needs your OK" },
-  { name: "Read and write", description: "Allow routine edits. Sensitive changes can still need your approval.", archive: "Allowed", forward: "Needs your OK" },
+  { name: "Read only", icon: <Icon name="lock" />, description: "Look things up, without changing your email.", archive: "Blocked", forward: "Blocked" },
+  { name: "Ask first", icon: <Icon name="shield" />, description: "Prepare the change, then wait for your approval.", archive: "Needs your OK", forward: "Needs your OK" },
+  { name: "Read and write", icon: <Icon name="edit" />, description: "Allow routine edits. Sensitive changes can still need your approval.", archive: "Allowed", forward: "Needs your OK" },
 ];
 
 export function PermissionDemo() {
@@ -21,8 +23,12 @@ export function PermissionDemo() {
   return (
     <div className="permission-demo">
       <div className="permission-heading"><span><Icon name="mail" />Your email</span><small>Access settings</small></div>
-      <div className="permission-levels" data-index={level} role="group" aria-label="Email permission example">{levels.map((item, index) => <button key={item.name} aria-pressed={index === level} onClick={() => select(index)}>{item.name}</button>)}</div>
-      <p className="permission-description">{levels[level].description}</p>
+      <Segments label="Email permissions" items={levels} selected={level} onSelect={select} />
+      <div className="permission-description tool-stack" aria-live="polite">
+        {levels.map((item, index) => <p key={item.name} aria-hidden={level !== index}>
+          <strong>{item.name}</strong>{item.description}
+        </p>)}
+      </div>
       <div className="permission-action"><span>Archive newsletters</span><strong key={level} data-state={levels[level].archive}>{levels[level].archive}</strong></div>
       <div className="permission-action"><span>Create a forwarding rule</span><strong key={level} data-state={levels[level].forward}>{levels[level].forward}</strong></div>
       <div className="permission-try"><button className="button secondary" onClick={tryAction}>Try archiving</button>{review && <button className="button" onClick={() => { setReview(false); setResult("Approved in this example. No email was changed."); }}>Approve example</button>}</div>

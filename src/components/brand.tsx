@@ -1,9 +1,15 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 export function Mark({ className = "" }: { className?: string }) {
+  const id = useId();
   return (
-    <svg className={`brand-mark ${className}`} viewBox="56 51 144 154" aria-hidden="true">
-      <path fill="currentColor" fillRule="evenodd" d="M82.5 55h23v34h45V55h22v34h23v44.5a67.75 67.75 0 0 1-135.5 0V89h22.5zM150.5 89v44.5a22.5 22.5 0 0 1-45 0H83a44.75 44.75 0 0 0 89.5 0V89z" />
+    <svg className={`brand-mark ${className}`} viewBox="0 0 100 60" aria-hidden="true">
+      <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="60">
+        <rect width="100" height="60" rx="30" fill="white" />
+        <path className="mark-u" d="M17.5 17v14a10.5 10.5 0 0 0 21 0V17" stroke="black" fill="none" strokeWidth="9" />
+        <circle className="mark-knob" cx="70" cy="30" r="20" fill="black" />
+      </mask>
+      <rect width="100" height="60" fill="currentColor" mask={`url(#${id})`} />
     </svg>
   );
 }
@@ -13,6 +19,9 @@ export function Wordmark() {
 }
 
 const paths: Record<string, ReactNode> = {
+  lock: <><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></>,
+  shield: <path d="M12 2.5 20 6v6c0 4.5-4 8-8 9.5C8 20 4 16.5 4 12V6zM9 12l2 2 4-4"/>,
+  edit: <path d="m15 5 4 4M4 20l4.8-1 11-11a2.83 2.83 0 0 0-4-4l-11 11zM13 20h7"/>,
   mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 6 9 7 9-7" /></>,
   calendar: <><rect x="4" y="5" width="16" height="16" rx="2" /><path d="M8 3v4m8-4v4M4 10h16m-12 4h3m-3 3h7" /></>,
   document: <path d="M5 3h10l4 4v14H5Zm10 0v5h4M8 12h8m-8 4h6" />,

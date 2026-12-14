@@ -1,5 +1,7 @@
 "use client";
 
+import { Segments } from "./segments";
+
 import { useEffect, useRef, useState } from "react";
 
 const examples = {
@@ -8,6 +10,7 @@ const examples = {
   deck: "Launch deck",
 };
 type Example = keyof typeof examples;
+const keys = Object.keys(examples) as Example[];
 
 export function ProductDemo() {
   const frame = useRef<HTMLIFrameElement>(null);
@@ -32,13 +35,8 @@ export function ProductDemo() {
   return (
     <div className="product-example">
       <div className="example-bar">
-        <div className="example-tabs" role="group" aria-label="Assistant examples">
-          {(Object.keys(examples) as Example[]).map(key => (
-            <button key={key} aria-pressed={selected === key} onClick={() => select(key)}>
-              {examples[key]}
-            </button>
-          ))}
-        </div>
+        <Segments label="Assistant examples" items={keys.map(key => ({name: examples[key]}))}
+          selected={selected ? keys.indexOf(selected) : -1} onSelect={index => select(keys[index])} />
       </div>
       <iframe ref={frame} className="app-example" title="Unswitch workspace"
         src="/reference/unswitch-app-preview.html?embed"

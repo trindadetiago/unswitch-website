@@ -6,8 +6,8 @@
 .ws-layout .ws-window{container-type:inline-size;min-width:0;border-radius:22px;border:1px solid #ffffff80;box-shadow:0 24px 70px -20px #0006;line-height:1.45}
 .preview-header,.preview-header span,.preview-model button,.preview-sources,.preview-memory{display:flex;align-items:center}
 .preview-header{justify-content:space-between;padding:clamp(10px,2.7cqw,18px) 5cqw;border-bottom:1px solid #e8eaf1}
-.preview-header span{gap:7px;letter-spacing:-.04em;font-size:clamp(15px,3.3cqw,20px);font-weight:550}
-.preview-header .brand-mark{width:1.1em;height:1.2em;color:#5170ff}
+.preview-header span{gap:.18em;letter-spacing:-.065em;font-size:clamp(15px,3.3cqw,20px);font-weight:550}
+.preview-header .brand-mark{width:1.26em;height:.756em;margin-top:.11em;color:#5170ff}
 .preview-model{display:grid;grid-template-columns:1fr 1fr;position:relative;isolation:isolate;border-radius:24px;padding:3px;background:#eff1f6}
 .preview-model::before{content:"";position:absolute;inset:3px auto 3px 3px;width:calc(50% - 3px);border-radius:24px;background:white;box-shadow:0 1px 5px #121e4226;z-index:-1}
 .preview-model[data-local=true]::before{transform:translateX(100%)}

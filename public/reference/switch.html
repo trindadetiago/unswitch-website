@@ -1,0 +1,35 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unswitch · Identidade visual</title>
+<style>
+@font-face{font-family:Commissioner;src:url(/brand/commissioner.woff2)}
+*{box-sizing:border-box}body{margin:0;color:#131419;font:15px Commissioner,sans-serif;background:#f6f7fa}main{max-width:1280px;margin:auto;padding:0 4vw 32px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:15px}header{height:82px}a{color:inherit;text-underline-offset:4px}button{font:inherit;cursor:pointer;background:transparent;border:0;color:inherit;padding:0}
+.board{border-radius:26px;overflow:hidden;background:white}
+.hero{height:clamp(280px,41vh,490px);display:grid;place-items:center;position:relative}
+.word{display:flex;align-items:center;font-size:min(12vw,144px);font-weight:550;letter-spacing:-.065em;line-height:1;gap:.18em}
+.word svg{width:1.26em;margin-top:.11em}
+.hero small{position:absolute;bottom:24px;color:#686e7a;font-size:14px}
+.samples{display:grid;grid-template-columns:1fr 1fr}
+.sample{min-height:230px;padding:24px 30px;display:grid;grid-template-rows:auto 1fr;gap:16px;background:#101115;color:#fff}
+.sample+div{background:#e5eaff;color:#1a2030}
+.icons{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,48px)}
+.icons img{width:100%;display:block}
+.app{width:100px;height:100px;display:grid;place-items:center;border-radius:24px;background:white;padding:13px;box-shadow:0 7px 20px #0001}
+.row{align-self:center;justify-content:space-evenly}
+.row .word{font-size:clamp(18px,2.4vw,32px)}
+.row .word svg{width:1.26em}
+.row .word .old{width:.81em}
+figure{margin:0}figcaption{text-align:center;font-size:13px;color:#515e75;margin-top:18px}
+footer{padding:24px 0;line-height:1.6}footer a{white-space:nowrap}strong{font-weight:550}
+#knob,#letter{transition:transform .42s cubic-bezier(.22,.85,.25,1)}
+[aria-pressed=false] #knob{transform:translateX(-40px)}
+[aria-pressed=false] #letter{transform:translateX(44px)}
+@media(max-width:740px){.samples{grid-template-columns:1fr}.sample{min-height:185px;padding:20px}.hero{height:240px}.row .word{font-size:5.6vw}footer{align-items:flex-start;flex-direction:column}.app{width:76px;height:76px;padding:10px}header{font-size:13px;height:65px}}
+@media(prefers-reduced-motion:reduce){#knob,#letter{transition:none}}
+</style>
+<main><header><strong>Unswitch &nbsp; / &nbsp; Identidade visual</strong><a href="/#security">Ver permissões</a></header>
+<div class="board"><div class="hero">
+<button class="word" aria-label="Alternar interruptor" aria-pressed="true" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')">
+<svg viewBox="0 0 100 60" aria-hidden="true"><rect width="100" height="60" rx="30" fill="#5170ff"/><path id="letter" d="M17.5 17v14a10.5 10.5 0 0 0 21 0V17" stroke="white" fill="none" stroke-width="9"/><circle id="knob" cx="70" cy="30" r="20" fill="white"/></svg>unswitch</button><small>Clique na marca para alternar</small>
+</div><div class="samples"><div class="sample"><span>Ícone do app</span><div class="icons"><div class="app"><img src="/brand/unswitch-toggle.svg" alt="Unswitch"></div><img src="/brand/unswitch-toggle.svg" style="width:64px" alt=""><img src="/brand/unswitch-toggle.svg" style="width:32px" alt=""><img src="/brand/unswitch-toggle.svg" style="width:16px" alt=""></div></div>
+<div class="sample"><span>No cabeçalho</span><div class="row"><figure><div class="word"><svg class="old" viewBox="56 51 144 154"><path fill="#5170ff" fill-rule="evenodd" d="M82.5 55h23v34h45V55h22v34h23v44.5a67.75 67.75 0 0 1-135.5 0V89h22.5zM150.5 89v44.5a22.5 22.5 0 0 1-45 0H83a44.75 44.75 0 0 0 89.5 0V89z"/></svg>unswitch</div><figcaption>Anterior</figcaption></figure><figure><div class="word"><img src="/brand/unswitch-toggle.svg" style="width:1.26em;margin-top:.11em" alt="">unswitch</div><figcaption>Atual</figcaption></figure></div></div></div></div>
+<footer><span>O botão muda de lado. O U continua visível nas duas posições.</span><a download href="/brand/unswitch-toggle.svg">Baixar SVG</a></footer></main></html>

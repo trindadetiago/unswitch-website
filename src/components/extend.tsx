@@ -1,5 +1,7 @@
 "use client";
 
+import { Segments } from "./segments";
+
 import { useState } from "react";
 
 const tools = [
@@ -76,9 +78,7 @@ export function Extend() {
       <h2>Teach it how you work.</h2>
       <div className="workbench">
         <div>
-          <div className="tool-choices" style={{ "--selection": current } as React.CSSProperties} role="group" aria-label="Ways to extend Unswitch">
-            {tools.map(({name}, i) => <button key={name} onClick={() => select(i)} aria-pressed={i === current}>{name}</button>)}
-          </div>
+          <Segments label="Ways to extend Unswitch" items={tools} selected={current} onSelect={select} />
           <div className="tool-stack" aria-live="polite">
             {tools.map((item, i) => (
               <div key={item.name} className="tool-copy" aria-hidden={i !== current}>
