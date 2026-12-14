@@ -1,4 +1,7 @@
 .home-content .site-header{border:0;background:transparent;margin-top:0;width:100%;max-width:none;height:88px;padding-inline:5vw;z-index:5}
+/* Align the switch with the lowercase letters in Commissioner. */
+.home-content .site-header .wordmark{gap:.22em}
+.site-header .wordmark .brand-mark{width:1.16em;height:.696em;margin:0;transform:translateY(.115em)}
 .home-content .site-header .button{border-radius:30px;background:#121316}
 .home-content .product-section{background:#f4f6fb;padding-block:clamp(64px,8vw,130px)}
 .home-content .product-section h2{margin-bottom:36px}
@@ -178,7 +181,7 @@
 }
 @media(max-width:390px){
  .home-content .site-header{gap:8px}
- .home-content .site-header .wordmark{font-size:19px;gap:4px}
+ .home-content .site-header .wordmark{font-size:19px}
  .home-content .menu-button{padding-inline:8px}
 }
 .segments{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));position:relative;isolation:isolate;width:min(100%,430px);border-radius:32px;background:#dfe5f5;padding:4px}
